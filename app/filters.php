@@ -56,10 +56,13 @@ add_filter(
 );
 
 /**
- * Assainit les SVG à l'upload (scripts, handlers on*, références externes)
+ * Assainit les SVG à l'import (scripts, handlers on*, références externes)
+ *
+ * Branché sur l'upload classique et sur le sideload : WP-CLI (`wp media import`),
+ * media_sideload_image() et les importeurs passent par wp_handle_sideload(),
+ * qui n'applique pas wp_handle_upload_prefilter.
  */
-add_filter(
-    'wp_handle_upload_prefilter',
+$sanitize_svg_upload =
     /**
      * @param  array<mixed>  $file
      * @return array<mixed>
@@ -86,8 +89,10 @@ add_filter(
         file_put_contents($path, $clean);
 
         return $file;
-    },
-);
+    };
+
+add_filter('wp_handle_upload_prefilter', $sanitize_svg_upload);
+add_filter('wp_handle_sideload_prefilter', $sanitize_svg_upload);
 
 /**
  * Animation option (blocs listés dans config/theme.php)
