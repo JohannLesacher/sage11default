@@ -56,7 +56,11 @@
     grid-column: content;
     width: 100%;
 
-    &.wp-block-cover__image-background {
+    // Couches de fond du cover (image, vidéo, voile) : positionnées en absolu,
+    // elles doivent couvrir tout le bloc et non la seule colonne « content ».
+    &.wp-block-cover__image-background,
+    &.wp-block-cover__video-background,
+    &.wp-block-cover__background {
       grid-column: initial;
     }
   }
